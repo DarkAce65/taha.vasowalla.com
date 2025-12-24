@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const displayCtx = displayCanvas.getContext('2d', { alpha: false });
   const workingCtx = workingCanvas.getContext('2d', { alpha: false });
   if (!imageCtx || !workingCtx || !displayCtx) {
-    UIkit.notification('Failed to initialize the page', { pos: 'bottom-right', status: 'error' });
+    UIkit.notification('Failed to initialize the page', { pos: 'bottom-right', status: 'danger' });
     return;
   }
 
