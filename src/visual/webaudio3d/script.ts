@@ -3,7 +3,7 @@ import UIkit from 'uikit';
 import { faFileAudio } from '@fortawesome/free-regular-svg-icons';
 import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import gsap from 'gsap';
-import * as mm from 'music-metadata-browser';
+import * as mm from 'music-metadata';
 import {
   AmbientLight,
   BufferAttribute,
@@ -26,7 +26,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { TrackballControls } from 'three/examples/jsm/controls/TrackballControls';
+import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 
 import { AudioAnalyserController, makeLogarithmicMapper, toHHMMSS } from '~/lib/audioUtils';
 import enableIcons from '~/lib/enableIcons';
@@ -123,26 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setCamera(position: 'overhead' | 'side'): void {
-    let x = 0;
-    let y = 0;
-    let z = 0;
-    let uz = 0;
-
-    switch (position) {
-      case 'overhead':
-        x = 0;
-        y = 0;
-        z = 300;
-        uz = 0;
-        break;
-      case 'side':
-      default:
-        x = 116;
-        y = -200;
-        z = 200;
-        uz = 1;
-        break;
-    }
+    const { x, y, z, uz } =
+      position === 'overhead' ? { x: 0, y: 0, z: 300, uz: 0 } : { x: 116, y: -200, z: 200, uz: 1 };
 
     gsap.to(camera.position, { duration: 2, ease: 'power3.inOut', x, y, z });
     gsap.to(controls.target, {

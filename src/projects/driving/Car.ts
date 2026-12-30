@@ -1,5 +1,5 @@
 import chroma from 'chroma-js';
-import p2, { Body, Box, Ray, RaycastResult, TopDownVehicle, WheelConstraint, World } from 'p2';
+import { Body, Box, Ray, RaycastResult, TopDownVehicle, WheelConstraint, World, vec2 } from 'p2';
 
 import { COLORS } from '~/lib/colors';
 import { sigmoid } from '~/lib/utils';
@@ -70,13 +70,10 @@ class Car {
       const r = numSensors === 1 ? 0.5 : s / (numSensors - 1);
       const w = bodyWidth * 0.9;
       const h = bodyHeight * 0.9;
-      const localFrom = p2.vec2.fromValues(-w / 2 + w * r, h / 2);
-      const localTo = p2.vec2.clone(localFrom);
+      const localFrom = vec2.fromValues(-w / 2 + w * r, h / 2);
+      const localTo = vec2.clone(localFrom);
       const angle = sensorAngle / 2 - sensorAngle * r + Math.PI / 2;
-      p2.vec2.add(localTo, localTo, [
-        sensorLength * Math.cos(angle),
-        sensorLength * Math.sin(angle),
-      ]);
+      vec2.add(localTo, localTo, [sensorLength * Math.cos(angle), sensorLength * Math.sin(angle)]);
 
       const sensor = {
         localFrom,
@@ -136,13 +133,13 @@ class Car {
   computeSensorIntersections(world: World): void {
     const result = new RaycastResult();
     for (const sensor of this.sensors) {
-      const localFrom = p2.vec2.clone(sensor.localFrom);
-      const localTo = p2.vec2.clone(sensor.localTo);
+      const localFrom = vec2.clone(sensor.localFrom);
+      const localTo = vec2.clone(sensor.localTo);
 
-      p2.vec2.rotate(localFrom, localFrom, this.chassis.body.angle);
-      p2.vec2.add(localFrom, localFrom, this.chassis.body.position);
-      p2.vec2.rotate(localTo, localTo, this.chassis.body.angle);
-      p2.vec2.add(localTo, localTo, this.chassis.body.position);
+      vec2.rotate(localFrom, localFrom, this.chassis.body.angle);
+      vec2.add(localFrom, localFrom, this.chassis.body.position);
+      vec2.rotate(localTo, localTo, this.chassis.body.angle);
+      vec2.add(localTo, localTo, this.chassis.body.position);
 
       sensor.ray.from = localFrom;
       sensor.ray.to = localTo;
@@ -153,7 +150,7 @@ class Car {
 
       sensor.hasHit = result.hasHit();
       if (sensor.hasHit) {
-        const hitPoint = p2.vec2.create();
+        const hitPoint = vec2.create();
         result.getHitPoint(hitPoint, sensor.ray);
 
         sensor.hitDistance = result.getHitDistance(sensor.ray);

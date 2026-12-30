@@ -29,8 +29,8 @@ import {
   WebGLCubeRenderTarget,
   WebGLRenderer,
 } from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import { ParametricGeometry } from 'three/examples/jsm/geometries/ParametricGeometry';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 import CustomShaderMaterial from 'three-custom-shader-material/vanilla';
 
 import seededRandom from '~/lib/seededRandom';

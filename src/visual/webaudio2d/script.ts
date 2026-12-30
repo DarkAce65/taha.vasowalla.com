@@ -1,7 +1,7 @@
 import UIkit from 'uikit';
 
 import { faFileAudio } from '@fortawesome/free-regular-svg-icons';
-import * as mm from 'music-metadata-browser';
+import * as mm from 'music-metadata';
 
 import { AudioAnalyserController, makeLogarithmicMapper, toHHMMSS } from '~/lib/audioUtils';
 import { COLORS } from '~/lib/colors';

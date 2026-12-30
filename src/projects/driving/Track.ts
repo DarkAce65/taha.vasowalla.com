@@ -1,5 +1,5 @@
 import chroma from 'chroma-js';
-import p2, { Body, Box, World } from 'p2';
+import { Body, Box, World, vec2 } from 'p2';
 
 import { COLORS } from '~/lib/colors';
 import { wrappedModulo } from '~/lib/utils';
@@ -37,7 +37,7 @@ const constructWall = (point0: Vector2, point1: Vector2): Body => {
   });
   wall.addShape(
     new Box({
-      width: p2.vec2.dist(point0, point1),
+      width: vec2.dist(point0, point1),
       height: WALL_THICKNESS,
       collisionGroup: WALL_MASK,
       collisionMask: CAR_MASK | SENSOR_MASK,
@@ -57,7 +57,7 @@ const constructCheckpointBody = (point0: Vector2, point1: Vector2): Body => {
   });
   body.addShape(
     new Box({
-      width: p2.vec2.dist(point0, point1),
+      width: vec2.dist(point0, point1),
       height: 0.5,
       sensor: true,
       collisionGroup: CHECKPOINT_MASK,
@@ -104,15 +104,16 @@ class Track {
       }
 
       const angle = (previousAngle + nextAngle) / 2;
-      const shift = p2.vec2.fromValues(Math.cos(angle), Math.sin(angle));
-      p2.vec2.scale(shift, shift, trackWidth / Math.sin((previousAngle - nextAngle) / 2));
-      leftPoints.push(p2.vec2.add(p2.vec2.create(), [pt1x, pt1y], shift));
-      rightPoints.push(p2.vec2.sub(p2.vec2.create(), [pt1x, pt1y], shift));
+      const shift = vec2.fromValues(Math.cos(angle), Math.sin(angle));
+
+      vec2.scale(shift, shift, trackWidth / Math.sin((previousAngle - nextAngle) / 2));
+      leftPoints.push(vec2.add(vec2.create(), [pt1x, pt1y], shift));
+      rightPoints.push(vec2.sub(vec2.create(), [pt1x, pt1y], shift));
     }
 
     this.totalTrackLength = 0;
     for (let i = 0; i < trackPoints.length; i++) {
-      const trackSegmentLength = p2.vec2.dist(
+      const trackSegmentLength = vec2.dist(
         trackPoints[i].position,
         trackPoints[(i + 1) % trackPoints.length].position,
       );

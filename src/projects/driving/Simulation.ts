@@ -1,5 +1,5 @@
 import chroma from 'chroma-js';
-import p2, { World } from 'p2';
+import { World, vec2 } from 'p2';
 
 import { COLORS } from '~/lib/colors';
 import { wrappedModulo } from '~/lib/utils';
@@ -60,7 +60,7 @@ class Simulation {
 
     this.simulationData = { datapoints: [], minSpeed: 0, maxSpeed: 1, bestFitness: 0 };
 
-    this.world = new World({ gravity: p2.vec2.fromValues(0, 0) });
+    this.world = new World({ gravity: vec2.fromValues(0, 0) });
 
     this.world.on('beginContact', this.collisionHandler.bind(this));
 
@@ -77,11 +77,11 @@ class Simulation {
     this.simulationData.bestFitness = 0;
     this.stoppedTicks = TICKS_TO_WAIT_FOR_STOP;
 
-    this.car.position = p2.vec2.clone(this.track.initialPosition);
+    this.car.position = vec2.clone(this.track.initialPosition);
     this.car.angle = this.track.initialAngle - Math.PI / 2;
 
     this.simulationData.datapoints.push({
-      position: p2.vec2.clone(this.car.position),
+      position: vec2.clone(this.car.position),
       speed: this.car.avgSpeed,
       fitness: this.fitness(),
     });
@@ -175,7 +175,7 @@ class Simulation {
     const avgSpeed = this.car.avgSpeed;
     const fitness = this.fitness();
     this.simulationData.datapoints.push({
-      position: p2.vec2.clone(this.car.position),
+      position: vec2.clone(this.car.position),
       speed: avgSpeed,
       fitness,
     });
