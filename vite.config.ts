@@ -6,7 +6,7 @@ import stdLibBrowser from 'node-stdlib-browser';
 import { defineConfig } from 'vite';
 import checker from 'vite-plugin-checker';
 
-import virtualMPAPlugin from './utils/virtual-mpa-plugin';
+import virtualMPAPlugin from './utils/virtual-mpa-plugin.js';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const srcDir = path.join(rootDir, 'src');

@@ -1,27 +1,23 @@
 import js from '@eslint/js';
-import typescriptPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
-import importPlugin from 'eslint-plugin-import';
-import prettierPlugin from 'eslint-plugin-prettier';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import { importX } from 'eslint-plugin-import-x';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-import prettierConfig from './prettier.config.js';
-
-export default [
-  js.configs['recommended'],
+export default defineConfig([
+  globalIgnores(['dist/*', 'old/*']),
+  js.configs.recommended,
   {
-    plugins: {
-      import: importPlugin,
-      prettier: prettierPlugin,
-    },
-    languageOptions: { globals: { ...globals.browser } },
+    extends: [importX.flatConfigs.recommended],
+    languageOptions: { globals: globals.browser },
     rules: {
-      'prettier/prettier': ['warn', prettierConfig],
       eqeqeq: 'warn',
       'guard-for-in': 'error',
-      'import/first': 'warn',
-      'import/newline-after-import': 'warn',
-      'import/order': [
+      'import-x/first': 'warn',
+      'import-x/newline-after-import': 'warn',
+      'import-x/no-named-as-default': 'off',
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/order': [
         'warn',
         {
           'newlines-between': 'always',
@@ -38,7 +34,6 @@ export default [
       'no-duplicate-imports': 'warn',
       'no-multiple-empty-lines': ['warn', { max: 1 }],
       'no-shadow': 'error',
-      'no-unused-vars': 'warn',
       'no-use-before-define': ['error', 'nofunc'],
       'no-var': 'error',
       'object-shorthand': 'warn',
@@ -51,15 +46,12 @@ export default [
   },
   {
     files: ['**/*.{ts,tsx}'],
+    extends: [tseslint.configs.recommendedTypeChecked, importX.flatConfigs.typescript],
     languageOptions: {
-      parser: typescriptParser,
-      parserOptions: { project: './tsconfig.json' },
-    },
-    plugins: {
-      '@typescript-eslint': typescriptPlugin,
+      globals: globals.browser,
+      parserOptions: { projectService: true },
     },
     rules: {
-      ...typescriptPlugin.configs['recommended-type-checked'].rules,
       '@typescript-eslint/explicit-function-return-type': ['warn', { allowExpressions: true }],
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
@@ -72,5 +64,4 @@ export default [
       '@typescript-eslint/restrict-template-expressions': ['warn', { allowNever: true }],
     },
   },
-  { ignores: ['dist/*'] },
-];
+]);
