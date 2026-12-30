@@ -60,10 +60,11 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     virtualMPAPlugin(rootDir, srcDir, pages),
     checker({
+      root: rootDir,
       overlay: { initialIsOpen: false },
       terminal: mode !== 'test',
       typescript: true,
-      eslint: { lintCommand: 'eslint "./**/*.{ts,tsx}"', useFlatConfig: true },
+      eslint: { lintCommand: 'eslint "./**/*.{ts,tsx}"' },
     }),
     {
       enforce: 'post',
