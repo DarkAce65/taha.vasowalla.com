@@ -1,7 +1,7 @@
-diff --git a/node_modules/@types/uikit/dist/js/uikit.d.ts b/node_modules/@types/uikit/dist/js/uikit.d.ts
-index 2822a28..36b93eb 100644
---- a/node_modules/@types/uikit/dist/js/uikit.d.ts
-+++ b/node_modules/@types/uikit/dist/js/uikit.d.ts
+diff --git a/dist/js/uikit.d.ts b/dist/js/uikit.d.ts
+index 2822a287d6a051b9d762dae45eba8ef96d0977e9..36b93eb1203e11cfb6a755bb93faf2816819f685 100644
+--- a/dist/js/uikit.d.ts
++++ b/dist/js/uikit.d.ts
 @@ -6,14 +6,14 @@ export namespace UIkit {
          off(element: UIkitElement, type: string, listener: (e: Event) => void): void;
          [key: string]: any;

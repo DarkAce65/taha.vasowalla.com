@@ -1,0 +1,4 @@
+allowBuilds:
+  '@parcel/watcher': true
+patchedDependencies:
+  '@types/uikit@3.23.5': patches/@types__uikit@3.23.5.patch
