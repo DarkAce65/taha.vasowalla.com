@@ -1,5 +1,5 @@
 diff --git a/node_modules/@types/uikit/dist/js/uikit.d.ts b/node_modules/@types/uikit/dist/js/uikit.d.ts
-index 97cd575..9c37faf 100644
+index 2822a28..36b93eb 100644
 --- a/node_modules/@types/uikit/dist/js/uikit.d.ts
 +++ b/node_modules/@types/uikit/dist/js/uikit.d.ts
 @@ -6,14 +6,14 @@ export namespace UIkit {
@@ -21,7 +21,7 @@ index 97cd575..9c37faf 100644
  
      function use(plugin: Plugin): typeof UIkit;
  
-@@ -738,6 +738,10 @@ export namespace UIkit {
+@@ -764,6 +764,10 @@ export namespace UIkit {
      }
  
      interface UIkitTabElement extends UIkitElementBase {
@@ -32,7 +32,7 @@ index 97cd575..9c37faf 100644
          /**
           * Shows the Tab item with the given index.
           * @param index Tab item to show. 0 based index.
-@@ -769,6 +773,8 @@ export namespace UIkit {
+@@ -795,6 +799,8 @@ export namespace UIkit {
      interface UIkitToggleElement extends UIkitElementBase {
          /** Toggles the Toggle's target. */
          toggle(): void;
@@ -40,4 +40,4 @@ index 97cd575..9c37faf 100644
 +        isToggled(): boolean;
      }
  
-     type Toggle = UIkitFunction<UIkitToggleOptions, UIkitToggleElement>;
+     type Toggle = UIkitFunction<UIkitToggleOptions, UIkitToggleElement, UIkitElement>;
