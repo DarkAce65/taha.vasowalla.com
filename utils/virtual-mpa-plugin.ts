@@ -45,8 +45,10 @@ function virtualMPAPlugin(cwd: string, srcDir: string, pages: Record<string, str
       );
 
       if (htmlFilePath in htmlToPugPaths) {
-        const loadedHTML = await server.pluginContainer.load(htmlFilePath);
-        if (loadedHTML && typeof loadedHTML === 'string') {
+        const loadedHTMLResult = await server.pluginContainer.load(htmlFilePath);
+        if (loadedHTMLResult) {
+          const loadedHTML =
+            typeof loadedHTMLResult === 'string' ? loadedHTMLResult : loadedHTMLResult.code;
           res.setHeader('Content-Type', 'text/html');
           res.statusCode = 200;
           res.end(await server.transformIndexHtml(req.url!, loadedHTML, req.originalUrl));
