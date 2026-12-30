@@ -185,9 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const individualsWithFitness = individuals
-      .map<
-        [Individual, number]
-      >((individual) => [individual, individual.calculateFitness(workingCtx, targetImageData!)])
+      .map<[Individual, number]>((individual) => [
+        individual,
+        individual.calculateFitness(workingCtx, targetImageData!),
+      ])
       .sort(([, aFitness], [, bFitness]) => bFitness - aFitness);
 
     const [bestIndividual, bestFitness] = individualsWithFitness[0];
