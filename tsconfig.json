@@ -1,18 +1,17 @@
 {
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": "./",
     "paths": { "~/*": ["./src/*"] },
 
     "target": "ESNext",
     "module": "ESNext",
-    "lib": ["ESNext", "DOM"],
-    "moduleResolution": "node",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
 
     "allowJs": true,
-    "esModuleInterop": true,
     "noEmit": true,
     "resolveJsonModule": true,
+    "isolatedModules": true,
+
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
